@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: secure-internship-portal
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: API_RATE_LIMIT
+        value: "100"
+      - key: APPLY_RATE_LIMIT
+        value: "10"
